@@ -37,6 +37,20 @@
     text-align: center; color: #ffd2d2; font-size: 15px;
   }
   .buy-form .form-error.show { display: block; }
+  /* Plan cards as real text (replaces card images) */
+  .plan-body .plan-eyebrow { color: var(--gold); font-weight: 800; letter-spacing: 6px; text-transform: uppercase; font-size: 14px; margin-bottom: 10px; }
+  .plan-body h3 { font-size: 27px; line-height: 1.15; margin-bottom: 12px; }
+  .plan-body .plan-price { color: var(--gold); font-weight: 800; font-size: 46px; line-height: 1; margin-bottom: 6px; }
+  .plan-body .plan-price span { color: #9a9a9a; font-weight: 400; font-size: 20px; }
+  .plan-rule { width: 110px; height: 4px; background: var(--gold); border: 0; border-radius: 2px; margin: 0 0 20px; }
+  .plan-body .plan-intro { color: #9a9a9a; font-size: 16px; margin-bottom: 14px; }
+  .plan-body li strong { display: block; color: var(--text); font-size: 19px; line-height: 1.25; }
+  .plan-body li span { display: block; color: #9a9a9a; font-size: 15px; line-height: 1.4; margin-top: 2px; }
+  .plan-body .plan-discounts { color: var(--gold); font-weight: 800; letter-spacing: 4px; text-transform: uppercase; font-size: 14px; margin: 22px 0 12px; }
+  .discount-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 20px; }
+  .discount-grid span { background: rgba(201, 162, 39, 0.16); border-radius: 10px; padding: 13px 8px; text-align: center; font-weight: 700; font-size: 15px; line-height: 1.3; }
+  .plan-body .plan-foot { border-top: 2px solid var(--gold); padding-top: 14px; margin-bottom: 20px; text-align: center; font-weight: 700; font-size: 15px; letter-spacing: 1px; color: var(--text); }
+  .plan-body .plan-foot span { display: block; color: #9a9a9a; font-weight: 400; margin-top: 4px; letter-spacing: 0; }
 </style>
 </head>
 <body>
@@ -81,8 +95,20 @@
       <h2 class="sr-only">Protection Plans</h2>
       <div class="plans">
         <article class="plan">
-          <img src="assets/card-essential.png?v=2" alt="Essential Plan, $300 per year: annual roof report, gutter cleaning, sealant replacement, and one free repair per year up to 7 shingles">
           <div class="plan-body">
+            <p class="plan-eyebrow">Essential</p>
+            <h3>No Stress<br>Essential Protection</h3>
+            <p class="plan-price">$300 <span>/ year</span></p>
+            <hr class="plan-rule">
+            <ul>
+              <li><strong>Annual Comprehensive Roof Report</strong><span>Dated &amp; stamped — insurance-claim ready</span></li>
+              <li><strong>Gutter Cleaning</strong><span>Once per year</span></li>
+              <li><strong>Sealant Replacement</strong><span>Failed caulking found &amp; filled yearly</span></li>
+              <li><strong>1 FREE Repair / Year</strong><span>Up to 7 blown-off shingles</span></li>
+            </ul>
+            <p class="plan-discounts">Member Discounts</p>
+            <div class="discount-grid"><span>10% off repairs</span><span>10% off gutter guards</span><span>10% off heating cables</span><span>5% off a new roof</span></div>
+            <p class="plan-foot">NO STRESS ROOFING · SASKATOON<span>639-998-4303</span></p>
             <button type="button" class="btn btn-gold buy-now-btn" data-plan="Essential" aria-expanded="false" aria-controls="buy-essential">BUY NOW</button>
             <form class="buy-form" id="buy-essential" novalidate>
               <input type="hidden" name="_subject" value="New order: Essential Package ($300/year) — No Stress Roofing">
@@ -120,8 +146,21 @@
           </div>
         </article>
         <article class="plan">
-          <img src="assets/card-premium.png" alt="Premium Plan, $500 per year: everything in Essential, plus annual branch trimming, second gutter cleaning spring and fall, 72-hour priority response, and one free repair per year up to 10 shingles">
           <div class="plan-body">
+            <p class="plan-eyebrow">Premium</p>
+            <h3>No Stress<br>Premium Protection</h3>
+            <p class="plan-price">$500 <span>/ year</span></p>
+            <hr class="plan-rule">
+            <p class="plan-intro">Everything in Essential, plus:</p>
+            <ul>
+              <li><strong>Annual Branch Trimming</strong><span>Threatening branches cut back</span></li>
+              <li><strong>Second Gutter Cleaning</strong><span>Spring &amp; fall</span></li>
+              <li><strong>72-Hour Priority Response</strong><span>On the roof in 72 hrs or less</span></li>
+              <li><strong>1 FREE Repair / Year</strong><span>Up to 10 blown-off shingles</span></li>
+            </ul>
+            <p class="plan-discounts">Member Discounts</p>
+            <div class="discount-grid"><span>20% off repairs</span><span>15% off gutter guards</span><span>15% off heating cables</span><span>7.5% off a new roof</span></div>
+            <p class="plan-foot">NO STRESS ROOFING · SASKATOON<span>639-998-4303</span></p>
             <button type="button" class="btn btn-gold buy-now-btn" data-plan="Premium" aria-expanded="false" aria-controls="buy-premium">BUY NOW</button>
             <form class="buy-form" id="buy-premium" novalidate>
               <input type="hidden" name="_subject" value="New order: Premium Package ($500/year) — No Stress Roofing">
@@ -159,8 +198,21 @@
           </div>
         </article>
         <article class="plan featured">
-          <img src="assets/card-blizzard.png" alt="Blizzard Plan, $900 per year: everything in Premium, plus mid-winter snow removal, walkway clearing, and one free repair per year up to 15 shingles">
           <div class="plan-body">
+            <p class="plan-eyebrow">Blizzard</p>
+            <h3>No Stress<br>Blizzard Protection</h3>
+            <p class="plan-price">$900 <span>/ year</span></p>
+            <hr class="plan-rule">
+            <p class="plan-intro">Everything in Premium, plus:</p>
+            <ul>
+              <li><strong>Annual Branch Trimming</strong><span>Threatening branches cut back</span></li>
+              <li><strong>Mid-Winter Snow Removal</strong><span>Roof cleared at winter&rsquo;s worst</span></li>
+              <li><strong>Walkway Clearing</strong><span>Sidewalk cleared while we&rsquo;re there</span></li>
+              <li><strong>1 FREE Repair / Year</strong><span>Up to 15 blown-off shingles</span></li>
+            </ul>
+            <p class="plan-discounts">Member Discounts</p>
+            <div class="discount-grid"><span>25% off repairs</span><span>20% off gutter guards</span><span>20% off heating cables</span><span>7.5% off a new roof</span></div>
+            <p class="plan-foot">NO STRESS ROOFING · SASKATOON<span>639-998-4303</span></p>
             <button type="button" class="btn btn-gold buy-now-btn" data-plan="Blizzard" aria-expanded="false" aria-controls="buy-blizzard">BUY NOW</button>
             <form class="buy-form" id="buy-blizzard" novalidate>
               <input type="hidden" name="_subject" value="New order: Blizzard Package ($900/year) — No Stress Roofing">
@@ -241,102 +293,53 @@
 
 <script src="main.js?v=6"></script>
 <script>
-/* Buy Now inline order forms — one per plan card. Same FormSubmit
-   endpoint as the quote form, so orders land in the business inbox. */
-(function () {
-  "use strict";
-  var ENDPOINT = "https://formsubmit.co/ajax/dylanapps@nostressroofing.com";
-
-  function validEmail(v) {
-    return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v);
-  }
-  function setInvalid(field, bad) {
-    field.classList.toggle("invalid", bad);
-    return !bad;
-  }
-  function resetFormState(form) {
-    form.classList.remove("sent");
-    var s = form.querySelector(".form-success");
-    if (s) s.classList.remove("show");
-    var err = form.querySelector(".form-error");
-    if (err) err.classList.remove("show");
+document.querySelectorAll('.buy-now-btn').forEach(function(btn) {
+  btn.addEventListener('click', function() {
+    var form = document.getElementById(btn.getAttribute('aria-controls'));
+    var isOpen = form.classList.contains('open');
+    document.querySelectorAll('.buy-form.open').forEach(function(f) { f.classList.remove('open'); });
+    document.querySelectorAll('.buy-now-btn').forEach(function(b) { b.setAttribute('aria-expanded', 'false'); });
+    if (!isOpen) { form.classList.add('open'); btn.setAttribute('aria-expanded', 'true'); }
+  });
+});
+document.querySelectorAll('.buy-form').forEach(function(form) {
+  form.addEventListener('submit', function(e) {
+    e.preventDefault();
     var btn = form.querySelector('button[type="submit"]');
-    if (btn) { btn.disabled = false; btn.textContent = "Send Email"; }
-    form.reset();
-  }
-
-  /* Toggle: Buy Now opens its card's form, closes the others. */
-  document.querySelectorAll(".buy-now-btn").forEach(function (btn) {
-    btn.addEventListener("click", function () {
-      var form = document.getElementById(btn.getAttribute("aria-controls"));
-      if (!form) return;
-      var willOpen = !form.classList.contains("open");
-      document.querySelectorAll(".buy-form.open").forEach(function (f) {
-        f.classList.remove("open");
-      });
-      document.querySelectorAll(".buy-now-btn").forEach(function (b) {
-        b.setAttribute("aria-expanded", "false");
-      });
-      if (willOpen) {
-        resetFormState(form);
-        form.classList.add("open");
-        btn.setAttribute("aria-expanded", "true");
-        var first = form.querySelector("input[name='email']");
-        if (first) first.focus();
-      }
+    var errorBox = form.querySelector('.form-error');
+    var ok = true;
+    var email = form.querySelector('input[name="email"]');
+    var name = form.querySelector('input[name="name"]');
+    var address = form.querySelector('input[name="address"]');
+    var phone = form.querySelector('input[name="phone"]');
+    function mark(input, valid) {
+      var field = input.closest('.field');
+      field.classList.toggle('invalid', !valid);
+      if (!valid) ok = false;
+    }
+    mark(email, /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email.value.trim()));
+    mark(name, name.value.trim().length >= 2);
+    mark(address, address.value.trim().length >= 3);
+    mark(phone, phone.value.trim().replace(/\D/g, '').length >= 7);
+    if (!ok) return;
+    btn.disabled = true;
+    btn.textContent = 'Sending…';
+    errorBox.classList.remove('show');
+    var data = new FormData(form);
+    fetch('https://formsubmit.co/ajax/dylanapps@nostressroofing.com', {
+      method: 'POST',
+      headers: { 'Accept': 'application/json' },
+      body: data
+    }).then(function(res) {
+      if (!res.ok) throw new Error('bad response');
+      form.classList.add('sent');
+    }).catch(function() {
+      errorBox.classList.add('show');
+      btn.disabled = false;
+      btn.textContent = 'Send Email';
     });
   });
-
-  /* Submit: validate, send via FormSubmit AJAX, show the 1–2 day note. */
-  document.querySelectorAll(".buy-form").forEach(function (form) {
-    form.addEventListener("submit", function (e) {
-      e.preventDefault();
-      var ok = true;
-      var email = form.querySelector('[name="email"]');
-      var name = form.querySelector('[name="name"]');
-      var address = form.querySelector('[name="address"]');
-      var phone = form.querySelector('[name="phone"]');
-      ok = setInvalid(email.closest(".field"), !validEmail(email.value.trim())) && ok;
-      ok = setInvalid(name.closest(".field"), name.value.trim().length < 2) && ok;
-      ok = setInvalid(address.closest(".field"), address.value.trim().length < 3) && ok;
-      ok = setInvalid(phone.closest(".field"), phone.value.trim().length < 7) && ok;
-      if (!ok) {
-        var firstBad = form.querySelector(".field.invalid input");
-        if (firstBad) firstBad.focus();
-        return;
-      }
-      var submitBtn = form.querySelector('button[type="submit"]');
-      submitBtn.disabled = true;
-      submitBtn.textContent = "Sending…";
-      fetch(ENDPOINT, {
-        method: "POST",
-        body: new FormData(form),
-        headers: { Accept: "application/json" }
-      })
-        .then(function (res) {
-          if (!res.ok) throw new Error("send failed");
-          form.classList.add("sent");
-          var s = form.querySelector(".form-success");
-          if (s) {
-            s.classList.add("show");
-            s.scrollIntoView({ behavior: "smooth", block: "center" });
-          }
-        })
-        .catch(function () {
-          var err = form.querySelector(".form-error");
-          if (err) err.classList.add("show");
-          submitBtn.disabled = false;
-          submitBtn.textContent = "Send Email";
-        });
-    });
-
-    form.querySelectorAll("input").forEach(function (el) {
-      el.addEventListener("input", function () {
-        el.closest(".field").classList.remove("invalid");
-      });
-    });
-  });
-})();
+});
 </script>
 </body>
 </html>
