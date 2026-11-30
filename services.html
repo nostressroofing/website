@@ -293,53 +293,102 @@
 
 <script src="main.js?v=6"></script>
 <script>
-document.querySelectorAll('.buy-now-btn').forEach(function(btn) {
-  btn.addEventListener('click', function() {
-    var form = document.getElementById(btn.getAttribute('aria-controls'));
-    var isOpen = form.classList.contains('open');
-    document.querySelectorAll('.buy-form.open').forEach(function(f) { f.classList.remove('open'); });
-    document.querySelectorAll('.buy-now-btn').forEach(function(b) { b.setAttribute('aria-expanded', 'false'); });
-    if (!isOpen) { form.classList.add('open'); btn.setAttribute('aria-expanded', 'true'); }
-  });
-});
-document.querySelectorAll('.buy-form').forEach(function(form) {
-  form.addEventListener('submit', function(e) {
-    e.preventDefault();
+/* Buy Now inline order forms — one per plan card. Same FormSubmit
+   endpoint as the quote form, so orders land in the business inbox. */
+(function () {
+  "use strict";
+  var ENDPOINT = "https://formsubmit.co/ajax/dylanapps@nostressroofing.com";
+
+  function validEmail(v) {
+    return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v);
+  }
+  function setInvalid(field, bad) {
+    field.classList.toggle("invalid", bad);
+    return !bad;
+  }
+  function resetFormState(form) {
+    form.classList.remove("sent");
+    var s = form.querySelector(".form-success");
+    if (s) s.classList.remove("show");
+    var err = form.querySelector(".form-error");
+    if (err) err.classList.remove("show");
     var btn = form.querySelector('button[type="submit"]');
-    var errorBox = form.querySelector('.form-error');
-    var ok = true;
-    var email = form.querySelector('input[name="email"]');
-    var name = form.querySelector('input[name="name"]');
-    var address = form.querySelector('input[name="address"]');
-    var phone = form.querySelector('input[name="phone"]');
-    function mark(input, valid) {
-      var field = input.closest('.field');
-      field.classList.toggle('invalid', !valid);
-      if (!valid) ok = false;
-    }
-    mark(email, /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email.value.trim()));
-    mark(name, name.value.trim().length >= 2);
-    mark(address, address.value.trim().length >= 3);
-    mark(phone, phone.value.trim().replace(/\D/g, '').length >= 7);
-    if (!ok) return;
-    btn.disabled = true;
-    btn.textContent = 'Sending…';
-    errorBox.classList.remove('show');
-    var data = new FormData(form);
-    fetch('https://formsubmit.co/ajax/dylanapps@nostressroofing.com', {
-      method: 'POST',
-      headers: { 'Accept': 'application/json' },
-      body: data
-    }).then(function(res) {
-      if (!res.ok) throw new Error('bad response');
-      form.classList.add('sent');
-    }).catch(function() {
-      errorBox.classList.add('show');
-      btn.disabled = false;
-      btn.textContent = 'Send Email';
+    if (btn) { btn.disabled = false; btn.textContent = "Send Email"; }
+    form.reset();
+  }
+
+  /* Toggle: Buy Now opens its card's form, closes the others. */
+  document.querySelectorAll(".buy-now-btn").forEach(function (btn) {
+    btn.addEventListener("click", function () {
+      var form = document.getElementById(btn.getAttribute("aria-controls"));
+      if (!form) return;
+      var willOpen = !form.classList.contains("open");
+      document.querySelectorAll(".buy-form.open").forEach(function (f) {
+        f.classList.remove("open");
+      });
+      document.querySelectorAll(".buy-now-btn").forEach(function (b) {
+        b.setAttribute("aria-expanded", "false");
+      });
+      if (willOpen) {
+        resetFormState(form);
+        form.classList.add("open");
+        btn.setAttribute("aria-expanded", "true");
+        var first = form.querySelector("input[name='email']");
+        if (first) first.focus();
+      }
     });
   });
-});
+
+  /* Submit: validate, send via FormSubmit AJAX, show the 1–2 day note. */
+  document.querySelectorAll(".buy-form").forEach(function (form) {
+    form.addEventListener("submit", function (e) {
+      e.preventDefault();
+      var ok = true;
+      var email = form.querySelector('[name="email"]');
+      var name = form.querySelector('[name="name"]');
+      var address = form.querySelector('[name="address"]');
+      var phone = form.querySelector('[name="phone"]');
+      ok = setInvalid(email.closest(".field"), !validEmail(email.value.trim())) && ok;
+      ok = setInvalid(name.closest(".field"), name.value.trim().length < 2) && ok;
+      ok = setInvalid(address.closest(".field"), address.value.trim().length < 3) && ok;
+      ok = setInvalid(phone.closest(".field"), phone.value.trim().length < 7) && ok;
+      if (!ok) {
+        var firstBad = form.querySelector(".field.invalid input");
+        if (firstBad) firstBad.focus();
+        return;
+      }
+      var submitBtn = form.querySelector('button[type="submit"]');
+      submitBtn.disabled = true;
+      submitBtn.textContent = "Sending…";
+      fetch(ENDPOINT, {
+        method: "POST",
+        body: new FormData(form),
+        headers: { Accept: "application/json" }
+      })
+        .then(function (res) {
+          if (!res.ok) throw new Error("send failed");
+          form.classList.add("sent");
+          var s = form.querySelector(".form-success");
+          if (s) {
+            s.classList.add("show");
+            s.scrollIntoView({ behavior: "smooth", block: "center" });
+          }
+        })
+        .catch(function () {
+          var err = form.querySelector(".form-error");
+          if (err) err.classList.add("show");
+          submitBtn.disabled = false;
+          submitBtn.textContent = "Send Email";
+        });
+    });
+
+    form.querySelectorAll("input").forEach(function (el) {
+      el.addEventListener("input", function () {
+        el.closest(".field").classList.remove("invalid");
+      });
+    });
+  });
+})();
 </script>
 </body>
 </html>
